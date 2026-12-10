@@ -54,8 +54,9 @@ function classifyGeocode(lat,lon,props,display,meta){
  const parcelDong=meta.parcel?.[1];
  const parcelNo=meta.parcel?.[2];
  const hasRoad=!!roadName&&text.includes(roadName);
- const hasNumber=!!roadNo&&text.includes(roadNo);
- const hasParcel=!!parcelDong&&text.includes(parcelDong)&&!!parcelNo&&text.includes(parcelNo);
+ const numberMatch=n=>!!n&&new RegExp("(^|[^0-9])"+n.replace("-","\\-")+"([^0-9]|$)").test(text);
+ const hasNumber=numberMatch(roadNo);
+ const hasParcel=!!parcelDong&&text.includes(parcelDong)&&numberMatch(parcelNo);
  if((locality||hasRoad||hasParcel)&&((hasRoad&&hasNumber)||hasParcel))return "주소 일치";
  if((locality||hasRoad||hasParcel)&&(hasRoad||hasParcel||(!meta.road&&!meta.parcel)))return "도로 수준(검토)";
  return null;
