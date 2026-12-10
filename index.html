@@ -9,7 +9,7 @@
 .contact-card{margin:16px 0;padding:18px;background:#fff;border:1px solid #dce9e0;border-radius:16px}.contact-card h2{margin:0 0 10px;color:var(--green);font-size:19px}.contact-card p{margin:7px 0;line-height:1.55}.contact-card .actions a{display:inline-block}</style></head><body>
 <header><h1>🌱 광명 착한소비 지도</h1><p>공정무역 · 착한가격업소 · 사회적경제기업을 한눈에</p></header>
 <main class="wrap">
-<div class="tools"><input id="search" placeholder="가게명, 동네, 주소로 검색"><button class="near" id="locate">내 주변 찾기</button><button class="near" id="batch-geo" type="button">📍 전체 좌표 확인·CSV 저장</button></div><div class="count" id="geo-progress" aria-live="polite">좌표가 없는 가게는 개별 선택하거나 전체 좌표 확인을 실행할 수 있습니다.</div>
+<div class="tools"><input id="search" placeholder="가게명, 동네, 주소로 검색"><button class="near" id="locate">내 주변 찾기</button><button class="near" id="batch-geo" type="button">↻ 좌표 다시 확인·CSV 저장</button></div><div class="count" id="geo-progress" aria-live="polite">좌표가 없는 가게는 개별 선택하거나 전체 좌표 확인을 실행할 수 있습니다.</div>
 <div class="filters" id="filters"><button class="active" data-type="전체">전체</button><button data-type="공정무역가게">공정무역가게</button><button data-type="착한가격업소">착한가격업소</button><button data-type="사회적경제기업">사회적경제기업</button><button data-type="사회적기업">사회적기업</button></div>
 <div class="count" id="count" aria-live="polite">가게 정보를 불러오는 중입니다.</div>
 <div class="layout"><div class="map-wrap"><div id="map" aria-label="광명시 가게 위치 지도"></div><button type="button" class="map-expand" id="map-expand" aria-expanded="false">⛶ 지도 크게 보기</button></div><section class="panel"><div class="detail" id="detail"><h2>가게를 선택해 주세요</h2><p class="muted">지도 마커나 목록을 누르면 주소와 연락처, 상세정보를 확인할 수 있습니다.</p></div><hr style="border:0;border-top:1px solid #e7eee9;margin:16px 0"><div class="list" id="list"></div></section></div>
@@ -28,6 +28,18 @@ function parseCSV(text){const rows=[];let row=[],cell="",quoted=false;for(let i=
 function csvCell(v){const x=String(v??"");return '"'+x.replace(/"/g,'""')+'"'}
 function buildUpdatedCsv(){const headers=["name","type","address","phone","menu","source","latitude","longitude","location_status"];const lines=[headers.join(",")];for(const s of shops){const c=coords.get(s.name);const status=geoStatus.get(s.name)|| (c?"주소 일치":"좌표 미확인");const values=[s.name,(s.type||[]).join("|"),s.address,s.phone,s.menu,s.source,c?c[0]:"",c?c[1]:"",status];lines.push(values.map(csvCell).join(","))}return new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"})}
 function showCsvDownload(){const progress=$("geo-progress");const oldLink=$("csv-download-link");if(oldLink){URL.revokeObjectURL(oldLink.href);oldLink.remove()}const url=URL.createObjectURL(buildUpdatedCsv());const a=document.createElement("a");a.id="csv-download-link";a.href=url;a.download="shops_geocoded.csv";a.textContent="📥 좌표 결과 CSV 다운로드";a.style.cssText="display:inline-block;margin:8px 8px 8px 0;padding:11px 15px;border-radius:10px;background:#176b50;color:white;text-decoration:none;font-weight:700";progress.appendChild(document.createTextNode(" "));progress.appendChild(a)}
+async function autoGeocodeAll(){
+ const progress=$("geo-progress");const total=shops.filter(s=>s.address&&!coords.has(s.name)).length;let done=0;
+ progress.textContent="가게 위치를 자동으로 확인하고 있습니다. 저장된 좌표는 먼저 지도에 표시됩니다.";
+ for(const s of shops){
+  if(!s.address||coords.has(s.name))continue;
+  try{await geocode(s)}catch(e){console.warn("자동 위치 확인 실패",s.name,e)}
+  done++;progress.textContent="가게 위치 자동 확인 중: "+done+"/"+total+"개 · 지도 표시 "+coords.size+"곳";
+  if(done<total)await new Promise(resolve=>setTimeout(resolve,1200));
+ }
+ progress.textContent="자동 위치 확인 완료 · "+shops.length+"개 중 "+coords.size+"곳을 지도에 표시했습니다. 대략 위치는 방문 전 주소를 확인해 주세요.";
+ showCsvDownload();
+}
 async function batchGeocode(){const button=$("batch-geo");if(button.disabled)return;button.disabled=true;button.textContent="좌표 확인 중…";const progress=$("geo-progress");let checked=0,success=0;try{for(const s of shops){if(!coords.has(s.name)&&s.address){await geocode(s)}if(coords.has(s.name))success++;checked++;progress.textContent="주소 좌표 확인 중: "+checked+"/"+shops.length+"개 · 정확한 좌표 "+success+"개";if(checked<shops.length)await new Promise(resolve=>setTimeout(resolve,1200))}progress.textContent="완료: "+checked+"개 중 "+success+"개 좌표 확인 · 아래 링크를 눌러 파일을 저장하세요.";showCsvDownload()}catch(error){console.error(error);progress.textContent="작업 중 오류가 발생했습니다. 현재까지 확인된 좌표를 CSV로 저장할 수 있습니다.";showCsvDownload()}finally{button.disabled=false;button.textContent="📍 전체 좌표 확인·CSV 저장"}}
 function normalizeSearch(v){return String(v??"").normalize("NFKC").toLocaleLowerCase("ko-KR").replace(/[\s·,()\[\]{}._\-_/]/g,"")}
 function visible(){const raw=$('search').value.trim(),q=normalizeSearch(raw);let data=shops.filter(s=>(active==="전체"||s.type.includes(active))&&(!q||[s.name,s.area,s.address,...(s.type||[])].some(v=>normalizeSearch(v).includes(q))));if(q)data.sort((x,y)=>{const score=s=>{const n=normalizeSearch(s.name);return n===q?0:n.startsWith(q)?1:n.includes(q)?2:3};return score(x)-score(y)||x.name.localeCompare(y.name,"ko")});return data}
@@ -36,10 +48,10 @@ function updateMarkers(data){markerLayer.clearLayers();const allowed=new Set(dat
 function render(){const data=visible();$('count').textContent=data.length+'개 가게 · 지도 표시 '+data.filter(s=>coords.has(s.name)).length+'곳';$('list').innerHTML=data.map(s=>'<button type="button" class="shop '+(selected===s.name?'selected':'')+'" data-name="'+escapeHtml(s.name)+'"><strong>'+escapeHtml(s.name)+'</strong><span>'+s.type.map(t=>'<i class="tag">'+escapeHtml(t)+'</i>').join('')+'</span><div class="muted">'+escapeHtml(s.address||s.area||'정확한 주소 확인 중')+'</div><div class="muted">'+(coords.has(s.name)?'📍 '+(geoStatus.get(s.name)==='도로 수준(검토)'?'대략 위치 표시 · 주소 확인 필요':'지도 위치 표시됨'):s.address?'📍 위치 확인 필요 · 지도 미표시':'📍 주소 확인 필요 · 지도 미표시')+'</div></button>').join('')||'<div class="empty">검색 결과가 없습니다.</div>';document.querySelectorAll('.shop').forEach(el=>el.onclick=()=>select(el.dataset.name,true));updateMarkers(data)}
 async function select(name,fromList=true){const s=shops.find(x=>x.name===name);if(!s)return;selected=name;let c=coords.get(name);$('detail').innerHTML='<h2>'+escapeHtml(s.name)+'</h2>'+s.type.map(t=>'<span class="tag">'+escapeHtml(t)+'</span>').join('')+'<p><b>주소</b><br>'+escapeHtml(s.address||'공식 자료에서 상세 주소 확인 중')+'</p>'+(s.phone?'<p><b>전화</b><br>'+escapeHtml(s.phone)+'</p>':'<p class="muted">전화번호 확인 중</p>')+(s.menu?'<p><b>주요 품목</b><br>'+escapeHtml(s.menu)+'</p>':'')+'<p class="muted" id="pin-status">'+(c?'📍 '+(geoStatus.get(s.name)==='도로 수준(검토)'?'도로 수준의 대략 위치입니다. 방문 전 주소를 확인해 주세요.':'주소 좌표 확인됨'):s.address?'📍 주소 좌표를 확인하고 있습니다…':'📍 주소 확인이 필요합니다.')+'</p><div class="actions">'+(s.phone?'<a href="tel:'+s.phone.replace(/[^0-9+]/g,'')+'">☎ 전화하기</a>':'')+(s.address?'<a class="secondary" target="_blank" rel="noopener" href="https://map.naver.com/p/search/'+encodeURIComponent(s.address)+'">네이버 지도에서 보기</a><a class="secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.address)+'">구글 지도에서 보기</a>':'')+'<a class="secondary" target="_blank" rel="noopener" href="'+s.source+'">정보 출처</a></div>';render();if(!c&&s.address){c=await geocode(s);const status=$('pin-status');if(c){map.setView(c,17,{animate:true});const marker=markerByName.get(name);if(marker)marker.openPopup();if(status)status.textContent='📍 정확한 위치가 지도에 표시되었습니다.'}else if(status){status.textContent='지도 좌표를 확인하지 못했습니다. 임의 위치는 표시하지 않았습니다. 아래 지도 검색 링크에서 주소를 확인해 주세요.'}}else if(c){map.setView(c,17,{animate:true});const marker=markerByName.get(name);if(marker)marker.openPopup()}if(fromList)$('detail').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function addressQueries(s){
- const raw=String(s.address||"").replace(/^(경기도|경기)\\s*/,"").replace(/,\\s*광명시,?\\s*대한민국.*$/,"").replace(/,\\s*대한민국.*$/,"").trim();
+ const raw=String(s.address||"").replace(/^(경기도|경기)\s*/,"").replace(/,\s*광명시,?\s*대한민국.*$/,"").replace(/,\s*대한민국.*$/,"").trim();
  const first=raw.split(",")[0].trim();
- const road=first.match(/([가-힣0-9]+(?:로|길))\\s*(\\d+(?:-\\d+)?)/);
- const parcel=first.match(/([가-힣]+동)\\s*(\\d+(?:-\\d+)?)/);
+ const road=first.match(/([가-힣0-9]+(?:로|길))\s*(\d+(?:-\d+)?)/);
+ const parcel=first.match(/([가-힣]+동)\s*(\d+(?:-\d+)?)/);
  const variants=[ "광명시 "+first, "경기도 광명시 "+first ];
  if(road)variants.push("경기도 광명시 "+road[1]+" "+road[2]);
  if(parcel)variants.push("경기도 광명시 "+parcel[1]+" "+parcel[2]);
@@ -47,9 +59,9 @@ function addressQueries(s){
 }
 function classifyGeocode(lat,lon,props,display,meta){
  if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<37.40||lat>37.56||lon<126.80||lon>126.95)return null;
- const text=(String(display||"")+" "+JSON.stringify(props||{})).normalize("NFKC").replace(/\\s/g,"").toLowerCase();
+ const text=(String(display||"")+" "+JSON.stringify(props||{})).normalize("NFKC").replace(/\s/g,"").toLowerCase();
  const locality=/광명|gwangmyeong/.test(text);
- const roadName=meta.road?.[1]?.replace(/\\s/g,"");
+ const roadName=meta.road?.[1]?.replace(/\s/g,"");
  const roadNo=meta.road?.[2];
  const parcelDong=meta.parcel?.[1];
  const parcelNo=meta.parcel?.[2];
@@ -66,7 +78,7 @@ async function geocode(s){
  if(coords.has(s.name))return coords.get(s.name);
  if(geoPending.has(s.name))return geoPending.get(s.name);
  const task=(async()=>{
-  const key='gm-map-geocode-v6:'+s.address;
+  const key='gm-map-geocode-v7:'+s.address;
   try{
    const cached=localStorage.getItem(key);
    if(cached){
@@ -128,5 +140,5 @@ function toggleLargeMap(force){const open=typeof force==='boolean'?force:!$('map
 mapExpandButton.addEventListener('click',()=>toggleLargeMap());
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('map').classList.contains('expanded'))toggleLargeMap(false)});
 $('locate').onclick=()=>{if(!navigator.geolocation){alert('이 브라우저는 위치 기능을 지원하지 않습니다.');return}navigator.geolocation.getCurrentPosition(p=>{const c=[p.coords.latitude,p.coords.longitude];map.setView(c,15);L.circleMarker(c,{radius:9,color:'#176b50',fillColor:'#fff',fillOpacity:1}).addTo(map).bindPopup('현재 위치').openPopup()},()=>alert('브라우저의 위치 권한을 허용해 주세요.'))};
-async function loadShops(){try{const response=await fetch('./shops.csv?v=2');if(!response.ok)throw new Error('가게 목록 CSV를 불러오지 못했습니다.');shops=parseCSV(await response.text());if(!shops.length)throw new Error('가게 목록이 비어 있습니다.');for(const s of shops){const lat=Number(s.latitude),lon=Number(s.longitude);if(s.latitude&&s.longitude&&Number.isFinite(lat)&&Number.isFinite(lon)&&lat>37.40&&lat<37.56&&lon>126.80&&lon<126.95){coords.set(s.name,[lat,lon]);geoStatus.set(s.name,s.location_status||"주소 일치")}}render();$('count').textContent=shops.length+'개 가게 불러옴 · 상호명을 검색하고 선택하면 지도 위치를 확인합니다.'}catch(e){console.error(e);$('count').textContent='가게 목록을 불러오지 못했습니다. 새로고침해 주세요.';$('list').innerHTML='<div class="empty">가게 데이터 연결에 실패했습니다.</div>'}map.whenReady(()=>setTimeout(()=>map.invalidateSize(),150))}
+async function loadShops(){try{const response=await fetch('./shops.csv?v=3');if(!response.ok)throw new Error('가게 목록 CSV를 불러오지 못했습니다.');shops=parseCSV(await response.text());if(!shops.length)throw new Error('가게 목록이 비어 있습니다.');for(const s of shops){const lat=Number(s.latitude),lon=Number(s.longitude);if(s.latitude&&s.longitude&&Number.isFinite(lat)&&Number.isFinite(lon)&&lat>37.40&&lat<37.56&&lon>126.80&&lon<126.95){coords.set(s.name,[lat,lon]);geoStatus.set(s.name,s.location_status||"주소 일치")}}render();$('count').textContent=shops.length+'개 가게 불러옴 · 저장된 좌표를 지도에 표시하고 나머지는 자동으로 위치를 확인합니다.';autoGeocodeAll()}catch(e){console.error(e);$('count').textContent='가게 목록을 불러오지 못했습니다. 새로고침해 주세요.';$('list').innerHTML='<div class="empty">가게 데이터 연결에 실패했습니다.</div>'}map.whenReady(()=>setTimeout(()=>map.invalidateSize(),150))}
 loadShops();</script></body></html>
