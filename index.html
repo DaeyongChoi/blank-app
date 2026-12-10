@@ -20,30 +20,103 @@ let shops=[];
 const map=L.map('map',{scrollWheelZoom:true}).setView([37.4786,126.8644],13);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
 const markerLayer=L.layerGroup().addTo(map);
-let active="전체",coords=new Map(),markerByName=new Map(),selected=null,geocodingDone=0;const geoPending=new Map();
+let active="전체",coords=new Map(),geoStatus=new Map(),markerByName=new Map(),selected=null,geocodingDone=0;const geoPending=new Map();
 const $=id=>document.getElementById(id);
 const categoryColor={"공정무역가게":"#16845b","착한가격업소":"#d97706","사회적경제기업":"#2563eb","사회적기업":"#7c3aed"};
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function parseCSV(text){const rows=[];let row=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const ch=text[i];if(ch==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(ch===','&&!quoted){row.push(cell);cell=""}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v!==""))rows.push(row);row=[];cell=""}else cell+=ch}if(cell!==""||row.length){row.push(cell);rows.push(row)}const headers=(rows.shift()||[]).map(x=>x.trim());return rows.map(values=>{const o={};headers.forEach((h,i)=>o[h]=values[i]??"");return{name:o.name,type:(o.type||"").split("|").filter(Boolean),address:o.address,phone:o.phone,menu:o.menu,source:o.source,latitude:o.latitude,longitude:o.longitude}}).filter(s=>s.name)}
+function parseCSV(text){const rows=[];let row=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const ch=text[i];if(ch==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(ch===','&&!quoted){row.push(cell);cell=""}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v!==""))rows.push(row);row=[];cell=""}else cell+=ch}if(cell!==""||row.length){row.push(cell);rows.push(row)}const headers=(rows.shift()||[]).map(x=>x.trim());return rows.map(values=>{const o={};headers.forEach((h,i)=>o[h]=values[i]??"");return{name:o.name,type:(o.type||"").split("|").filter(Boolean),address:o.address,phone:o.phone,menu:o.menu,source:o.source,latitude:o.latitude,longitude:o.longitude,location_status:o.location_status||""}}).filter(s=>s.name)}
 function csvCell(v){const x=String(v??"");return '"'+x.replace(/"/g,'""')+'"'}
-function buildUpdatedCsv(){const headers=["name","type","address","phone","menu","source","latitude","longitude","location_status"];const lines=[headers.join(",")];for(const s of shops){const c=coords.get(s.name);const values=[s.name,(s.type||[]).join("|"),s.address,s.phone,s.menu,s.source,c?c[0]:"",c?c[1]:"",c?"좌표 확인됨":"좌표 미확인"];lines.push(values.map(csvCell).join(","))}return new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"})}
+function buildUpdatedCsv(){const headers=["name","type","address","phone","menu","source","latitude","longitude","location_status"];const lines=[headers.join(",")];for(const s of shops){const c=coords.get(s.name);const status=geoStatus.get(s.name)|| (c?"주소 일치":"좌표 미확인");const values=[s.name,(s.type||[]).join("|"),s.address,s.phone,s.menu,s.source,c?c[0]:"",c?c[1]:"",status];lines.push(values.map(csvCell).join(","))}return new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"})}
 function showCsvDownload(){const progress=$("geo-progress");const oldLink=$("csv-download-link");if(oldLink){URL.revokeObjectURL(oldLink.href);oldLink.remove()}const url=URL.createObjectURL(buildUpdatedCsv());const a=document.createElement("a");a.id="csv-download-link";a.href=url;a.download="shops_geocoded.csv";a.textContent="📥 좌표 결과 CSV 다운로드";a.style.cssText="display:inline-block;margin:8px 8px 8px 0;padding:11px 15px;border-radius:10px;background:#176b50;color:white;text-decoration:none;font-weight:700";progress.appendChild(document.createTextNode(" "));progress.appendChild(a)}
 async function batchGeocode(){const button=$("batch-geo");if(button.disabled)return;button.disabled=true;button.textContent="좌표 확인 중…";const progress=$("geo-progress");let checked=0,success=0;try{for(const s of shops){if(!coords.has(s.name)&&s.address){await geocode(s)}if(coords.has(s.name))success++;checked++;progress.textContent="주소 좌표 확인 중: "+checked+"/"+shops.length+"개 · 정확한 좌표 "+success+"개";if(checked<shops.length)await new Promise(resolve=>setTimeout(resolve,1200))}progress.textContent="완료: "+checked+"개 중 "+success+"개 좌표 확인 · 아래 링크를 눌러 파일을 저장하세요.";showCsvDownload()}catch(error){console.error(error);progress.textContent="작업 중 오류가 발생했습니다. 현재까지 확인된 좌표를 CSV로 저장할 수 있습니다.";showCsvDownload()}finally{button.disabled=false;button.textContent="📍 전체 좌표 확인·CSV 저장"}}
 function normalizeSearch(v){return String(v??"").normalize("NFKC").toLocaleLowerCase("ko-KR").replace(/[\s·,()\[\]{}._\-_/]/g,"")}
 function visible(){const raw=$('search').value.trim(),q=normalizeSearch(raw);let data=shops.filter(s=>(active==="전체"||s.type.includes(active))&&(!q||[s.name,s.area,s.address,...(s.type||[])].some(v=>normalizeSearch(v).includes(q))));if(q)data.sort((x,y)=>{const score=s=>{const n=normalizeSearch(s.name);return n===q?0:n.startsWith(q)?1:n.includes(q)?2:3};return score(x)-score(y)||x.name.localeCompare(y.name,"ko")});return data}
-function markerIcon(s){const color=categoryColor[s.type.find(t=>categoryColor[t])]||"#176b50";return L.divIcon({className:"shop-pin-wrap",html:'<span style="display:block;width:17px;height:17px;border:3px solid white;border-radius:50% 50% 50% 0;background:'+color+';transform:rotate(-45deg);box-shadow:0 1px 5px #555"></span>',iconSize:[22,22],iconAnchor:[11,20],popupAnchor:[0,-18]})}
+function markerIcon(s){const color=categoryColor[s.type.find(t=>categoryColor[t])]||"#176b50";const approx=geoStatus.get(s.name)==="도로 수준(검토)";return L.divIcon({className:"shop-pin-wrap",html:'<span style="display:block;width:17px;height:17px;border:3px solid white;border-radius:50% 50% 50% 0;background:'+color+';opacity:'+(approx?".65":"1")+';transform:rotate(-45deg);box-shadow:0 1px 5px #555"></span>',iconSize:[22,22],iconAnchor:[11,20],popupAnchor:[0,-18]})}
 function updateMarkers(data){markerLayer.clearLayers();const allowed=new Set(data.map(s=>s.name));for(const s of shops){if(!allowed.has(s.name)||!coords.has(s.name))continue;let marker=markerByName.get(s.name);if(!marker){marker=L.marker(coords.get(s.name),{icon:markerIcon(s)});marker.bindPopup('<b>'+escapeHtml(s.name)+'</b><br>'+escapeHtml(s.type.join(" · ")));marker.on('click',()=>select(s.name,false));markerByName.set(s.name,marker)}marker.addTo(markerLayer)}}
-function render(){const data=visible();$('count').textContent=data.length+'개 가게 · 지도 표시 '+data.filter(s=>coords.has(s.name)).length+'곳';$('list').innerHTML=data.map(s=>'<button type="button" class="shop '+(selected===s.name?'selected':'')+'" data-name="'+escapeHtml(s.name)+'"><strong>'+escapeHtml(s.name)+'</strong><span>'+s.type.map(t=>'<i class="tag">'+escapeHtml(t)+'</i>').join('')+'</span><div class="muted">'+escapeHtml(s.address||s.area||'정확한 주소 확인 중')+'</div><div class="muted">'+(coords.has(s.name)?'📍 지도 위치 표시됨':s.address?'📍 정확한 위치 확인 필요 · 지도 미표시':'📍 주소 확인 필요 · 지도 미표시')+'</div></button>').join('')||'<div class="empty">검색 결과가 없습니다.</div>';document.querySelectorAll('.shop').forEach(el=>el.onclick=()=>select(el.dataset.name,true));updateMarkers(data)}
-async function select(name,fromList=true){const s=shops.find(x=>x.name===name);if(!s)return;selected=name;let c=coords.get(name);$('detail').innerHTML='<h2>'+escapeHtml(s.name)+'</h2>'+s.type.map(t=>'<span class="tag">'+escapeHtml(t)+'</span>').join('')+'<p><b>주소</b><br>'+escapeHtml(s.address||'공식 자료에서 상세 주소 확인 중')+'</p>'+(s.phone?'<p><b>전화</b><br>'+escapeHtml(s.phone)+'</p>':'<p class="muted">전화번호 확인 중</p>')+(s.menu?'<p><b>주요 품목</b><br>'+escapeHtml(s.menu)+'</p>':'')+'<p class="muted" id="pin-status">'+(c?'📍 지도에 위치 표시됨':s.address?'📍 정확한 주소의 지도 좌표를 확인하고 있습니다…':'📍 주소 확인이 필요합니다.')+'</p><div class="actions">'+(s.phone?'<a href="tel:'+s.phone.replace(/[^0-9+]/g,'')+'">☎ 전화하기</a>':'')+(s.address?'<a class="secondary" target="_blank" rel="noopener" href="https://map.naver.com/p/search/'+encodeURIComponent(s.address)+'">네이버 지도에서 보기</a><a class="secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.address)+'">구글 지도에서 보기</a>':'')+'<a class="secondary" target="_blank" rel="noopener" href="'+s.source+'">정보 출처</a></div>';render();if(!c&&s.address){c=await geocode(s);const status=$('pin-status');if(c){map.setView(c,17,{animate:true});const marker=markerByName.get(name);if(marker)marker.openPopup();if(status)status.textContent='📍 정확한 위치가 지도에 표시되었습니다.'}else if(status){status.textContent='좌표를 정확히 확인하지 못했습니다. 임의 위치는 표시하지 않았습니다. 네이버 지도에서 주소를 확인해 주세요.'}}else if(c){map.setView(c,17,{animate:true});const marker=markerByName.get(name);if(marker)marker.openPopup()}if(fromList)$('detail').scrollIntoView({behavior:'smooth',block:'nearest'})}
-async function geocode(s){if(!s.address)return null;if(coords.has(s.name))return coords.get(s.name);if(geoPending.has(s.name))return geoPending.get(s.name);const task=(async()=>{const key='gm-map-geocode-v5:'+s.address;try{const cached=localStorage.getItem(key);if(cached){const parsed=JSON.parse(cached);if(Array.isArray(parsed)&&parsed.length===2){coords.set(s.name,parsed);render();return parsed}}
-const road=s.address.match(/([가-힣0-9]+(?:로|길)(?:[0-9]+번길|[0-9]+길)?)\s*(\d+(?:-\d+)?)/),parcel=s.address.match(/([가-힣]+동)\s*(\d+(?:-\d+)?)/),expectedNumber=road?.[2]||parcel?.[2]||null,expectedRoad=road?.[1]||null;
-const inGwangmyeong=parts=>parts.some(v=>/광명|gwangmyeong/i.test(String(v||"")));
-const exact=(lat,lon,city,street,number,display)=>{if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<37.3||lat>37.7||lon<126.6||lon>127.1||!inGwangmyeong([city,display]))return false;if(expectedNumber&&String(number||"")!==expectedNumber)return false;if(expectedRoad&&!(String(street||"").replace(/\s/g,"").includes(expectedRoad)||String(display||"").replace(/\s/g,"").includes(expectedRoad)))return false;if(parcel&&!String(display||"").includes(parcel[1])&&!String(city||"").includes(parcel[1]))return false;return !!(expectedNumber||expectedRoad)};
-let found=null;
-try{const u='https://photon.komoot.io/api/?limit=5&lang=ko&q='+encodeURIComponent(s.address),r=await fetch(u,{headers:{'Accept':'application/json'}});if(r.ok){const d=await r.json();for(const ft of(d.features||[])){const p=ft.properties||{},co=ft.geometry?.coordinates||[],lat=Number(co[1]),lon=Number(co[0]),city=[p.city,p.county,p.district,p.state].filter(Boolean).join(' '),display=JSON.stringify(p);if(exact(lat,lon,city,p.street,p.housenumber,display)){found=[lat,lon];break}}}}catch(e){console.warn('Photon 위치 검색 실패',e)}
-if(!found){try{const u='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&countrycodes=kr&accept-language=ko&q='+encodeURIComponent(s.address),r=await fetch(u,{headers:{'Accept':'application/json'}});if(r.ok){const d=await r.json();for(const item of d){const a=item.address||{},lat=Number(item.lat),lon=Number(item.lon),city=[a.city,a.town,a.village,a.county,a.state].join(' '),street=a.road||a.pedestrian||'',number=a.house_number||'',display=item.display_name||'';if(exact(lat,lon,city,street,number,display)){found=[lat,lon];break}}}}catch(e){console.warn('Nominatim 위치 검색 실패',e)}}
-if(found){coords.set(s.name,found);localStorage.setItem(key,JSON.stringify(found));render();return found}
-}catch(error){console.warn('정확한 위치 확인 실패:',s.name,error)}finally{geoPending.delete(s.name);geocodingDone++;render()}return null})();geoPending.set(s.name,task);return task}
+function render(){const data=visible();$('count').textContent=data.length+'개 가게 · 지도 표시 '+data.filter(s=>coords.has(s.name)).length+'곳';$('list').innerHTML=data.map(s=>'<button type="button" class="shop '+(selected===s.name?'selected':'')+'" data-name="'+escapeHtml(s.name)+'"><strong>'+escapeHtml(s.name)+'</strong><span>'+s.type.map(t=>'<i class="tag">'+escapeHtml(t)+'</i>').join('')+'</span><div class="muted">'+escapeHtml(s.address||s.area||'정확한 주소 확인 중')+'</div><div class="muted">'+(coords.has(s.name)?'📍 '+(geoStatus.get(s.name)==='도로 수준(검토)'?'대략 위치 표시 · 주소 확인 필요':'지도 위치 표시됨'):s.address?'📍 위치 확인 필요 · 지도 미표시':'📍 주소 확인 필요 · 지도 미표시')+'</div></button>').join('')||'<div class="empty">검색 결과가 없습니다.</div>';document.querySelectorAll('.shop').forEach(el=>el.onclick=()=>select(el.dataset.name,true));updateMarkers(data)}
+async function select(name,fromList=true){const s=shops.find(x=>x.name===name);if(!s)return;selected=name;let c=coords.get(name);$('detail').innerHTML='<h2>'+escapeHtml(s.name)+'</h2>'+s.type.map(t=>'<span class="tag">'+escapeHtml(t)+'</span>').join('')+'<p><b>주소</b><br>'+escapeHtml(s.address||'공식 자료에서 상세 주소 확인 중')+'</p>'+(s.phone?'<p><b>전화</b><br>'+escapeHtml(s.phone)+'</p>':'<p class="muted">전화번호 확인 중</p>')+(s.menu?'<p><b>주요 품목</b><br>'+escapeHtml(s.menu)+'</p>':'')+'<p class="muted" id="pin-status">'+(c?'📍 '+(geoStatus.get(s.name)==='도로 수준(검토)'?'도로 수준의 대략 위치입니다. 방문 전 주소를 확인해 주세요.':'주소 좌표 확인됨'):s.address?'📍 주소 좌표를 확인하고 있습니다…':'📍 주소 확인이 필요합니다.')+'</p><div class="actions">'+(s.phone?'<a href="tel:'+s.phone.replace(/[^0-9+]/g,'')+'">☎ 전화하기</a>':'')+(s.address?'<a class="secondary" target="_blank" rel="noopener" href="https://map.naver.com/p/search/'+encodeURIComponent(s.address)+'">네이버 지도에서 보기</a><a class="secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.address)+'">구글 지도에서 보기</a>':'')+'<a class="secondary" target="_blank" rel="noopener" href="'+s.source+'">정보 출처</a></div>';render();if(!c&&s.address){c=await geocode(s);const status=$('pin-status');if(c){map.setView(c,17,{animate:true});const marker=markerByName.get(name);if(marker)marker.openPopup();if(status)status.textContent='📍 정확한 위치가 지도에 표시되었습니다.'}else if(status){status.textContent='지도 좌표를 확인하지 못했습니다. 임의 위치는 표시하지 않았습니다. 아래 지도 검색 링크에서 주소를 확인해 주세요.'}}else if(c){map.setView(c,17,{animate:true});const marker=markerByName.get(name);if(marker)marker.openPopup()}if(fromList)$('detail').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function addressQueries(s){
+ const raw=String(s.address||"").replace(/^(경기도|경기)\\s*/,"").replace(/,\\s*광명시,?\\s*대한민국.*$/,"").replace(/,\\s*대한민국.*$/,"").trim();
+ const first=raw.split(",")[0].trim();
+ const road=first.match(/([가-힣0-9]+(?:로|길))\\s*(\\d+(?:-\\d+)?)/);
+ const parcel=first.match(/([가-힣]+동)\\s*(\\d+(?:-\\d+)?)/);
+ const variants=[ "광명시 "+first, "경기도 광명시 "+first ];
+ if(road)variants.push("경기도 광명시 "+road[1]+" "+road[2]);
+ if(parcel)variants.push("경기도 광명시 "+parcel[1]+" "+parcel[2]);
+ return {queries:[...new Set(variants)].slice(0,3),road,parcel,first};
+}
+function classifyGeocode(lat,lon,props,display,meta){
+ if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<37.40||lat>37.56||lon<126.80||lon>126.95)return null;
+ const text=(String(display||"")+" "+JSON.stringify(props||{})).normalize("NFKC").replace(/\\s/g,"").toLowerCase();
+ const locality=/광명|gwangmyeong/.test(text);
+ const roadName=meta.road?.[1]?.replace(/\\s/g,"");
+ const roadNo=meta.road?.[2];
+ const parcelDong=meta.parcel?.[1];
+ const parcelNo=meta.parcel?.[2];
+ const hasRoad=!!roadName&&text.includes(roadName);
+ const hasNumber=!!roadNo&&text.includes(roadNo);
+ const hasParcel=!!parcelDong&&text.includes(parcelDong)&&!!parcelNo&&text.includes(parcelNo);
+ if((locality||hasRoad||hasParcel)&&((hasRoad&&hasNumber)||hasParcel))return "주소 일치";
+ if((locality||hasRoad||hasParcel)&&(hasRoad||hasParcel||(!meta.road&&!meta.parcel)))return "도로 수준(검토)";
+ return null;
+}
+async function geocode(s){
+ if(!s.address)return null;
+ if(coords.has(s.name))return coords.get(s.name);
+ if(geoPending.has(s.name))return geoPending.get(s.name);
+ const task=(async()=>{
+  const key='gm-map-geocode-v6:'+s.address;
+  try{
+   const cached=localStorage.getItem(key);
+   if(cached){
+    const parsed=JSON.parse(cached);
+    if(parsed&&Array.isArray(parsed.coords)&&parsed.coords.length===2&&["주소 일치","도로 수준(검토)"].includes(parsed.status)){
+     coords.set(s.name,parsed.coords);geoStatus.set(s.name,parsed.status);render();return parsed.coords;
+    }
+   }
+   const meta=addressQueries(s);let found=null,foundStatus="";
+   for(const query of meta.queries){
+    try{
+     const u='https://photon.komoot.io/api/?limit=5&lang=ko&q='+encodeURIComponent(query);
+     const r=await fetch(u,{headers:{'Accept':'application/json'}});
+     if(!r.ok)continue;
+     const d=await r.json();
+     for(const ft of(d.features||[])){
+      const p=ft.properties||{},co=ft.geometry?.coordinates||[];
+      const lat=Number(co[1]),lon=Number(co[0]),display=JSON.stringify(p);
+      const status=classifyGeocode(lat,lon,p,display,meta);
+      if(status==="주소 일치"){found=[lat,lon];foundStatus=status;break}
+      if(status==="도로 수준(검토)"&&!found){found=[lat,lon];foundStatus=status}
+     }
+     if(foundStatus==="주소 일치")break;
+    }catch(e){console.warn("Photon 위치 검색 실패",e)}
+   }
+   if(!found){
+    try{
+     const query=meta.queries[0];
+     const u='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&countrycodes=kr&accept-language=ko&q='+encodeURIComponent(query);
+     const r=await fetch(u,{headers:{'Accept':'application/json'}});
+     if(r.ok){
+      const d=await r.json();
+      for(const item of d){
+       const status=classifyGeocode(Number(item.lat),Number(item.lon),item.address||{},item.display_name||"",meta);
+       if(status==="주소 일치"){found=[Number(item.lat),Number(item.lon)];foundStatus=status;break}
+       if(status==="도로 수준(검토)"&&!found){found=[Number(item.lat),Number(item.lon)];foundStatus=status}
+      }
+     }
+    }catch(e){console.warn("Nominatim 위치 검색 실패",e)}
+   }
+   if(found){
+    coords.set(s.name,found);geoStatus.set(s.name,foundStatus);
+    localStorage.setItem(key,JSON.stringify({coords:found,status:foundStatus}));
+    render();return found;
+   }
+  }catch(error){console.warn("위치 확인 실패:",s.name,error)}
+  finally{geoPending.delete(s.name);geocodingDone++;render()}
+  return null;
+ })();
+ geoPending.set(s.name,task);return task;
+}
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-type]');if(!b)return;active=b.dataset.type;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));render()});
 let lastAutoSelected="";
 $('search').addEventListener('input',()=>{render();const q=normalizeSearch($('search').value);const exact=shops.find(s=>normalizeSearch(s.name)===q);if(exact&&q&&lastAutoSelected!==q){lastAutoSelected=q;select(exact.name,false)}else if(!exact)lastAutoSelected=""});
@@ -54,5 +127,5 @@ function toggleLargeMap(force){const open=typeof force==='boolean'?force:!$('map
 mapExpandButton.addEventListener('click',()=>toggleLargeMap());
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('map').classList.contains('expanded'))toggleLargeMap(false)});
 $('locate').onclick=()=>{if(!navigator.geolocation){alert('이 브라우저는 위치 기능을 지원하지 않습니다.');return}navigator.geolocation.getCurrentPosition(p=>{const c=[p.coords.latitude,p.coords.longitude];map.setView(c,15);L.circleMarker(c,{radius:9,color:'#176b50',fillColor:'#fff',fillOpacity:1}).addTo(map).bindPopup('현재 위치').openPopup()},()=>alert('브라우저의 위치 권한을 허용해 주세요.'))};
-async function loadShops(){try{const response=await fetch('./shops.csv?v=2');if(!response.ok)throw new Error('가게 목록 CSV를 불러오지 못했습니다.');shops=parseCSV(await response.text());if(!shops.length)throw new Error('가게 목록이 비어 있습니다.');for(const s of shops){const lat=Number(s.latitude),lon=Number(s.longitude);if(s.latitude&&s.longitude&&Number.isFinite(lat)&&Number.isFinite(lon)&&lat>37.3&&lat<37.7&&lon>126.6&&lon<127.1)coords.set(s.name,[lat,lon])}render();$('count').textContent=shops.length+'개 가게 불러옴 · 상호명을 검색하고 선택하면 지도 위치를 확인합니다.'}catch(e){console.error(e);$('count').textContent='가게 목록을 불러오지 못했습니다. 새로고침해 주세요.';$('list').innerHTML='<div class="empty">가게 데이터 연결에 실패했습니다.</div>'}map.whenReady(()=>setTimeout(()=>map.invalidateSize(),150))}
+async function loadShops(){try{const response=await fetch('./shops.csv?v=2');if(!response.ok)throw new Error('가게 목록 CSV를 불러오지 못했습니다.');shops=parseCSV(await response.text());if(!shops.length)throw new Error('가게 목록이 비어 있습니다.');for(const s of shops){const lat=Number(s.latitude),lon=Number(s.longitude);if(s.latitude&&s.longitude&&Number.isFinite(lat)&&Number.isFinite(lon)&&lat>37.40&&lat<37.56&&lon>126.80&&lon<126.95){coords.set(s.name,[lat,lon]);geoStatus.set(s.name,s.location_status||"주소 일치")}}render();$('count').textContent=shops.length+'개 가게 불러옴 · 상호명을 검색하고 선택하면 지도 위치를 확인합니다.'}catch(e){console.error(e);$('count').textContent='가게 목록을 불러오지 못했습니다. 새로고침해 주세요.';$('list').innerHTML='<div class="empty">가게 데이터 연결에 실패했습니다.</div>'}map.whenReady(()=>setTimeout(()=>map.invalidateSize(),150))}
 loadShops();</script></body></html>
