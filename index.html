@@ -73,6 +73,16 @@ function classifyGeocode(lat,lon,props,display,meta){
  if((locality||hasRoad||hasParcel)&&(hasRoad||hasParcel||(!meta.road&&!meta.parcel)))return "도로 수준(검토)";
  return null;
 }
+function duplicateApproxPoint(lat,lon,s){
+ for(const other of shops){
+  if(other.name===s.name||!coords.has(other.name))continue;
+  const p=coords.get(other.name);
+  if(Math.abs(p[0]-lat)>0.00016||Math.abs(p[1]-lon)>0.00020)continue;
+  const clean=x=>String(x||"").replace(/,\s*광명시,?\s*대한민국.*$/,"").trim();
+  if(clean(other.address)!==clean(s.address))return true;
+ }
+ return false;
+}
 async function geocode(s){
  if(!s.address)return null;
  if(coords.has(s.name))return coords.get(s.name);
@@ -99,7 +109,7 @@ async function geocode(s){
       const lat=Number(co[1]),lon=Number(co[0]),display=JSON.stringify(p);
       const status=classifyGeocode(lat,lon,p,display,meta);
       if(status==="주소 일치"){found=[lat,lon];foundStatus=status;break}
-      if(status==="도로 수준(검토)"&&!found){found=[lat,lon];foundStatus=status}
+      if(status==="도로 수준(검토)"&&!found&&!duplicateApproxPoint(lat,lon,s)){found=[lat,lon];foundStatus=status}
      }
      if(foundStatus==="주소 일치")break;
     }catch(e){console.warn("Photon 위치 검색 실패",e)}
@@ -114,7 +124,7 @@ async function geocode(s){
       for(const item of d){
        const status=classifyGeocode(Number(item.lat),Number(item.lon),item.address||{},item.display_name||"",meta);
        if(status==="주소 일치"){found=[Number(item.lat),Number(item.lon)];foundStatus=status;break}
-       if(status==="도로 수준(검토)"&&!found){found=[Number(item.lat),Number(item.lon)];foundStatus=status}
+       if(status==="도로 수준(검토)"&&!found&&!duplicateApproxPoint(Number(item.lat),Number(item.lon),s)){found=[Number(item.lat),Number(item.lon)];foundStatus=status}
       }
      }
     }catch(e){console.warn("Nominatim 위치 검색 실패",e)}
