@@ -1,0 +1,794 @@
+[
+  {
+    "name": "경기두레생협 철산점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 오리로 801, 광명시, 대한민국",
+    "phone": "02-898-0071",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "경기두레생협 하안1호점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 안현로 52, 광명시, 대한민국",
+    "phone": "02-899-8972",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "지구돌봄 사회적협동조합",
+    "type": [
+      "공정무역가게",
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 하안동 62-4, 광명시, 대한민국",
+    "phone": "02-899-2081",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "카페 데이라이트",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 철산동 449-1, 철산도서관 6층 휴게라운지, 광명시, 대한민국",
+    "phone": "02-2689-9842",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "스너그로스터리",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 철산동 639-1, 상가 A동 AA123호, 광명시, 대한민국",
+    "phone": "02-3666-2010",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "스너그 투고점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 철산동 245-2, 103호, 광명시, 대한민국",
+    "phone": "0507-1326-5852",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "홍차가게 티파티",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 하안동 238-6, 광명시, 대한민국",
+    "phone": "02-2613-9997",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "보나카페 시청점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 시청로 20, 광명시, 대한민국",
+    "phone": "02-2615-3813",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "보나카페 시민체육관점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 오리로 703, 광명시, 대한민국",
+    "phone": "02-2680-2887",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "보나카페 장애인복지관점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 오리로 703, 광명시, 대한민국",
+    "phone": "02-2616-3813",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "보나카페 광명도서관점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 광명동 164-39, 광명시, 대한민국",
+    "phone": "02-2616-3813",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "보나카페 도덕산점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 광명동 7-41, 광명시, 대한민국",
+    "phone": "02-2680-6481",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "보나카페 광명보건소점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 오리로 613, 광명시, 대한민국",
+    "phone": "02-2616-3813",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "보나카페 차량등록사업소점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 오리로 701, 광명시, 대한민국",
+    "phone": "02-2616-3813",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "보나카페 하안도서관점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 철망산로 46, 광명시, 대한민국",
+    "phone": "02-2616-3813",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "글로컬마켓",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 소하로 190, 광명G타워 A동 801호, 광명시, 대한민국",
+    "phone": "070-8278-0211",
+    "source": "https://gmsocial.or.kr/fair_trade/11"
+  },
+  {
+    "name": "카페 꿈을 담다",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 오리로 362, 광명시, 대한민국",
+    "phone": "02-2680-6627",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "카페 왁자지껄 (하안종합사회복지관)",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 하안로 238, 하안종합사회복지관 신관 1층, 광명시, 대한민국",
+    "phone": "02-897-2648",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "카페20 인생플러스센터점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 철산동 222-1, 광명시, 대한민국",
+    "phone": "02-2689-9842",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "Reposo;쉼",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 하안동 718-2, 광명시, 대한민국",
+    "phone": "02-2689-9842",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "미소카페(하안노인종합복지관)",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 하안동 683, 광명시, 대한민국",
+    "phone": "02-898-8830",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "카페20 시청정문점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 철산동 222-1, 광명시, 대한민국",
+    "phone": "02-2689-9842",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "카페 도담도담(광명종합사회복지관)",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 광명동 158-970, 광명시, 대한민국",
+    "phone": "02-2067-4021",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "추억의 찻집 희희낙락(소하노인종합복지관)",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 소하동 1291, 광명시, 대한민국",
+    "phone": "02-2625-9300",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "(주)미앤드",
+    "type": [
+      "공정무역가게",
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 소하동 1344-2, 광명시, 대한민국",
+    "phone": "070-7773-2020",
+    "source": "https://gmsocial.or.kr/fair_trade/41"
+  },
+  {
+    "name": "커피노마드(주)",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 철산동 626-3, 광명시, 대한민국",
+    "phone": "02-2615-0700",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "빵께께브런치카페",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 하안동 607-17, 광명시, 대한민국",
+    "phone": "070-7670-9882",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "협동조합 담다",
+    "type": [
+      "공정무역가게",
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 덕안로104번길 17, M클러스터 6층 615호, 광명시, 대한민국",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "달꿈",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 양지로 19, 어반브릭스 판매B동 358호, 광명시, 대한민국",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "미곡상회쌀디저트앤수제강정",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 철산동 637, 광명시, 대한민국",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "한살림서울소비자생활협동조합 철산매장",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 철산동 241-1, 1층, 광명시, 대한민국",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "한살림서울소비자생활협동조합 소하매장",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 소하동 1339, 109-110호, 광명시, 대한민국",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "카페 가우디",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 소하동 1337-7, 1층, 광명시, 대한민국",
+    "phone": "02-898-1982",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "에르비떼",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 일직동 514, C동 1047호, 광명시, 대한민국",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "아름다운가게 광명하안점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 하안로 238, 광명시, 대한민국",
+    "phone": "02-3286-3004",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "자연드림(아이쿱생협) 철산점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 철산로 3-9, 성림빌딩, 광명시, 대한민국",
+    "phone": "02-2611-7172",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "자연드림(아이쿱생협) 소하점",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 소하일로52번길 3, 광명시, 대한민국",
+    "phone": "02-899-9070",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "카페, 푸르다 (광명시청소년수련관)",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 소하일로 9, 광명시, 대한민국",
+    "phone": "02-6673-8113",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "카페 마루 (광명시 연서도서관)",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 연서일로 10, 연서도서관 내 1층, 광명시, 대한민국",
+    "phone": "02-6463-9913",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "테이크7 스낵바(테이크호텔)",
+    "type": [
+      "공정무역가게"
+    ],
+    "address": "경기 광명시 신기로 22, 광명시, 대한민국",
+    "phone": "02-2000-7100",
+    "source": "https://gmsocial.or.kr/con/fair_trade_status"
+  },
+  {
+    "name": "친구네",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 광명로 837, B동 114호, 광명시, 대한민국",
+    "menu": "생삼겹살, 순두부찌개",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbs.do?q_bbsCode=2302&q_bbscttSn=20260918150212923"
+  },
+  {
+    "name": "종로국수",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 덕안로104번길 17, 233호, 광명시, 대한민국",
+    "phone": "070-8615-2656",
+    "menu": "비빔국수",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "해든부엌",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 일직로12번길 24, 201호, 광명시, 대한민국",
+    "phone": "010-7268-0191",
+    "menu": "새우 로제 파스타",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "아름다은 제빵소",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 시청로 50, 상가A동 104호, 광명시, 대한민국",
+    "phone": "010-3219-2049",
+    "menu": "블루베리 베이글",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "국대장어",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 광명로918번길 10-1, 1층, 광명시, 대한민국",
+    "phone": "02-2060-0592",
+    "menu": "장어탕, 장어구이",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "행원사회적협동조합",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기 광명시 소하동 937-2, 광명시, 대한민국",
+    "phone": "02-899-1113",
+    "menu": "도시락, 행사다과",
+    "source": "https://gmsocial.or.kr/map"
+  },
+  {
+    "name": "㈜꿈꾸는자작나무",
+    "type": [
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 일직동 514 B동 1001호, 광명시, 대한민국",
+    "phone": "02-2060-0088",
+    "menu": "행사기획, 기념품 제작, 목공예 교육",
+    "source": "https://gmsocial.or.kr/map"
+  },
+  {
+    "name": "이삭사회적협동조합",
+    "type": [
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 광명동 200-6, 광명시, 대한민국",
+    "source": "https://gmsocial.or.kr/map"
+  },
+  {
+    "name": "광명스마트팜사회적협동조합",
+    "type": [
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 광덕산로 26, 광명시, 대한민국",
+    "source": "https://gmsocial.or.kr/map"
+  },
+  {
+    "name": "매쓰브릿지사회적협동조합",
+    "type": [
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 소하동 1268-3, 광명시, 대한민국",
+    "source": "https://gmsocial.or.kr/map"
+  },
+  {
+    "name": "온기찬밥사회적협동조합",
+    "type": [
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 하안동 303, 광명시, 대한민국",
+    "phone": "02-6083-4026",
+    "menu": "도시락 등 즉석제조 식품",
+    "source": "https://gmsocial.or.kr/map"
+  },
+  {
+    "name": "㈜엑스컴정보통신",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기 광명시 영당안로36번길 32, 광명시, 대한민국",
+    "source": "https://gmsocial.or.kr/map"
+  },
+  {
+    "name": "옥이네삼겹",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 도덕로 41, 101호, 광명시, 대한민국",
+    "phone": "010-5307-1330",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "밥이랑국수랑",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 가림일로 23, 110호, 광명시, 대한민국",
+    "phone": "02-898-0780",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "예뻐지는멀티샵케이",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 일직로 72, C동 205호, 광명시, 대한민국",
+    "phone": "02-898-1286",
+    "menu": "여성커트",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "우주중식",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 일직로 43, 지하 2층, 광명시, 대한민국",
+    "phone": "02-6914-5225",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "땅끝회센터",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 광명로 837, A동 101호, 광명시, 대한민국",
+    "menu": "멍게비빔밥",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "누이실내포차",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 광명로 837, 광명시, 대한민국",
+    "phone": "02-2688-0236",
+    "menu": "목살",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "은하수세탁",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 양지로 9, B동 114호, 광명시, 대한민국",
+    "phone": "0507-1361-6799",
+    "menu": "하의 세탁",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "짜장마을",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 시청로 53, 광명시, 대한민국",
+    "phone": "02-2681-7157",
+    "menu": "짜장면, 짬뽕, 우동",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "장터해장국",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 광이로13번길 21-5, 광명시, 대한민국",
+    "phone": "02-2625-8004",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "옛날칼국수",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 오리로964번길 14-1, 1층, 광명시, 대한민국",
+    "phone": "02-2688-5150",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "열린사회",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 장절로61번길 15, 2층, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "(사)광명심포니 오케스트라",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 시청로 20, 광명시민회관 1층, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "㈜부모사랑노인복지센터",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 시청로 9, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "㈜제일디자인",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 오리로651번길 8, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "구름산협동조합",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 광명로 823, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "크린환경㈜",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 범안로 992, 홍우빌딩 504호, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "㈜월드씨엔에스",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 새빛공원로 67, B동 1813~1815호, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "㈜창원이씨오",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 가림일로 55, 상가동 210호, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "㈜안녕",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 오리로 362, 1층, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "㈜동서남북 재가방문",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 범안로 1056, 408호, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "㈜위드플러스",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 오리로651번길 8, 724호, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "㈜비유",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 오리로 362, 1층, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "㈜지오아트플랜",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 오리로651번길 8, 1622호, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "㈜삼호푸드",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 오리로 362, 5층, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "주식회사 베어",
+    "type": [
+      "사회적경제기업",
+      "사회적기업"
+    ],
+    "address": "경기도 광명시 덕안로104번길 17, 비229호, 대한민국",
+    "source": "https://gmsocial.or.kr/"
+  },
+  {
+    "name": "지금커피",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 오리로 952, 1층 (광명동), 대한민국",
+    "phone": "02-2618-9111",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "커피파는빵집",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 광명로832번길 14, 1층 (광명동), 대한민국",
+    "phone": "010-7669-9820",
+    "menu": "아메리카노 2,500원",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "광명도담돈가스",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 새터로 45-1, 1층 (광명동), 대한민국",
+    "phone": "02-2066-7772",
+    "menu": "치즈2장 + 치킨6개 12,000원",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "개명헤어뱅크",
+    "type": [
+      "착한가격업소"
+    ],
+    "address": "경기도 광명시 시청로138번길 32, 1층 (철산동), 대한민국",
+    "phone": "02-2685-8695",
+    "menu": "파마 (75세 이상) 25,000원 / 75세 미만 30,000원",
+    "source": "https://www.gm.go.kr/pt/user/bbs/BD_selectBbsList.do?q_bbsCode=2302"
+  },
+  {
+    "name": "하람사회적협동조합",
+    "type": [
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 일직동 508-4, 209호, 대한민국",
+    "menu": "발달장애인 주간활동서비스",
+    "source": "https://gmsocial.or.kr/map?bo_table=map&page=3&rewrite=1"
+  },
+  {
+    "name": "창창한사회적협동조합",
+    "type": [
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 일직동 506-1, B동 201~204호, 대한민국",
+    "menu": "발달장애인 주간활동서비스",
+    "source": "https://gmsocial.or.kr/map?bo_table=map&page=3&rewrite=1"
+  },
+  {
+    "name": "사회적협동조합플라티브더브릿지",
+    "type": [
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 하안동 245, 1동 924-A126호, 대한민국",
+    "menu": "공간 운영·컨설팅, 상품개발 및 브랜드 컨설팅",
+    "source": "https://gmsocial.or.kr/map?bo_table=map&page=3&rewrite=1"
+  },
+  {
+    "name": "(주)저스트바이브",
+    "type": [
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 오리로 362, 1층, 대한민국",
+    "menu": "상품 유통기획·컨설팅",
+    "source": "https://gmsocial.or.kr/map?bo_table=map&page=3&rewrite=1"
+  },
+  {
+    "name": "파란두루미(주)",
+    "type": [
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 오리로 362, 4층, 대한민국",
+    "menu": "디지털 소프트웨어 공급·교육사업",
+    "source": "https://gmsocial.or.kr/map?bo_table=map&page=3&rewrite=1"
+  },
+  {
+    "name": "경기광명시수퍼마켓협동조합",
+    "type": [
+      "사회적경제기업"
+    ],
+    "address": "경기 광명시 소하동 1335-1, 대한민국",
+    "menu": "생활용품·가공식품 유통",
+    "source": "https://gmsocial.or.kr/map?bo_table=map&page=3&rewrite=1"
+  }
+]
